@@ -1,0 +1,14 @@
+
+title: AI Explore
+description: Exploring AI tools, technology, applications, and practical workflows.
+url: "https://danielmatuk.github.io"
+baseurl: ""
+
+theme: minima
+
+markdown: kramdown
+permalink: /:categories/:title/
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag

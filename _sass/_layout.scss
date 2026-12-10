@@ -1,7 +1,7 @@
 // Header
 .site-header {
   border-bottom: 1px solid $color-rule;
-  padding-block: 1.5rem;
+  padding-block: 1.35rem;
 
   &__inner {
     display: flex;
@@ -13,10 +13,9 @@
 }
 
 .site-title {
-  font-family: $font-serif;
-  font-size: 1.25rem;
+  font-size: 1.05rem;
   font-weight: 700;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
   color: $color-ink;
   text-decoration: none;
 
@@ -29,7 +28,6 @@
   display: flex;
   align-items: center;
   gap: 1.5rem;
-  font-family: $font-sans;
   font-size: 0.9rem;
 
   &__link {
@@ -49,54 +47,51 @@
 
 // Main Container Spacing
 .site-main {
-  padding-block: 4rem 5rem;
+  padding-block: 3.75rem 5rem;
 
   @media (max-width: 640px) {
-    padding-block: 2.75rem 3.75rem;
+    padding-block: 2.5rem 3.5rem;
   }
 }
 
 // Homepage Intro
 .intro {
-  padding-bottom: 3.5rem;
+  padding-bottom: 3rem;
   border-bottom: 1px solid $color-rule;
 
   &__title {
-    margin: 0 0 0.65rem;
-    font-family: $font-serif;
-    font-size: clamp(2.1rem, 4vw, 2.75rem);
+    margin: 0 0 0.5rem;
+    font-size: clamp(1.85rem, 3.5vw, 2.35rem);
     font-weight: 700;
-    line-height: 1.15;
-    letter-spacing: -0.02em;
+    line-height: 1.18;
+    letter-spacing: -0.025em;
     color: $color-ink;
   }
 
   &__tagline {
-    margin: 0 0 2rem;
-    font-family: $font-serif;
-    font-size: 1.25rem;
-    font-style: italic;
+    margin: 0 0 1.75rem;
+    font-size: 1.1rem;
+    font-weight: 500;
     color: $color-accent;
     line-height: 1.45;
   }
 
   &__body {
     p {
-      margin: 0 0 1rem;
+      margin: 0 0 0.95rem;
       color: $color-ink;
     }
   }
 
   &__closing {
     color: $color-muted !important;
-    font-style: italic;
     margin-bottom: 0 !important;
   }
 }
 
 // Recent Articles & Archive Lists
 .recent-articles {
-  padding-top: 3rem;
+  padding-top: 2.75rem;
 }
 
 .section-bar {
@@ -104,20 +99,18 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 1rem;
-  margin-bottom: 2rem;
+  margin-bottom: 1.75rem;
 
   &__title {
     margin: 0;
-    font-family: $font-sans;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     font-weight: 700;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: $color-muted;
   }
 
   &__link {
-    font-family: $font-sans;
     font-size: 0.88rem;
     font-weight: 500;
   }
@@ -130,7 +123,7 @@
 }
 
 .article-item {
-  padding-block: 1.65rem;
+  padding-block: 1.5rem;
   border-bottom: 1px solid $color-rule;
 
   &:first-child {
@@ -142,10 +135,9 @@
   }
 
   &__meta {
-    font-family: $font-sans;
-    font-size: 0.84rem;
+    font-size: 0.83rem;
     color: $color-muted;
-    margin-bottom: 0.4rem;
+    margin-bottom: 0.35rem;
   }
 
   &__cats a {
@@ -158,11 +150,11 @@
   }
 
   &__title {
-    margin: 0 0 0.45rem;
-    font-family: $font-serif;
-    font-size: 1.38rem;
-    font-weight: 700;
-    line-height: 1.28;
+    margin: 0 0 0.4rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.32;
+    letter-spacing: -0.015em;
 
     a {
       color: $color-ink;
@@ -176,66 +168,62 @@
 
   &__desc {
     margin: 0;
-    font-size: 0.98rem;
-    line-height: 1.62;
+    font-size: 0.95rem;
+    line-height: 1.6;
     color: $color-muted;
   }
 }
 
 .browse-more {
-  margin-top: 2.25rem;
-  padding-top: 1.5rem;
+  margin-top: 2rem;
+  padding-top: 1.35rem;
   border-top: 1px solid $color-rule;
-  font-family: $font-sans;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
 }
 
 // Page Headers & Categories
 .page-header {
-  padding-bottom: 2rem;
-  margin-bottom: 2.25rem;
+  padding-bottom: 1.75rem;
+  margin-bottom: 2rem;
   border-bottom: 1px solid $color-rule;
 
   &__title {
-    margin: 0 0 0.5rem;
-    font-family: $font-serif;
-    font-size: clamp(1.9rem, 3.5vw, 2.4rem);
+    margin: 0 0 0.45rem;
+    font-size: clamp(1.75rem, 3.2vw, 2.15rem);
     font-weight: 700;
-    line-height: 1.18;
-    letter-spacing: -0.015em;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
   }
 
   &__desc {
     margin: 0;
     color: $color-muted;
-    font-size: 1.05rem;
+    font-size: 1rem;
   }
 }
 
 .archive-meta {
-  margin-bottom: 2rem;
-  font-family: $font-sans;
-  font-size: 0.88rem;
+  margin-bottom: 1.75rem;
+  font-size: 0.86rem;
   color: $color-muted;
 }
 
 .category-index {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.6rem;
-  margin-bottom: 3rem;
+  gap: 0.55rem;
+  margin-bottom: 2.75rem;
 }
 
 .category-pill {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  padding: 0.35rem 0.75rem;
+  padding: 0.32rem 0.72rem;
   border: 1px solid $color-rule;
   border-radius: $radius;
   background-color: $color-surface;
-  font-family: $font-sans;
-  font-size: 0.86rem;
+  font-size: 0.85rem;
   color: $color-ink;
   text-decoration: none;
 
@@ -246,13 +234,13 @@
 
   &__count {
     color: $color-muted;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
   }
 }
 
 .category-section {
-  padding-top: 2rem;
-  margin-top: 2rem;
+  padding-top: 1.85rem;
+  margin-top: 1.85rem;
   border-top: 1px solid $color-rule;
 
   &:first-child {
@@ -262,15 +250,14 @@
   }
 
   &__title {
-    margin: 0 0 1.25rem;
-    font-family: $font-serif;
-    font-size: 1.45rem;
-    font-weight: 700;
+    margin: 0 0 1.15rem;
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
   }
 
   &__count {
-    font-family: $font-sans;
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     font-weight: 400;
     color: $color-muted;
   }
@@ -279,9 +266,8 @@
 // Footer
 .site-footer {
   border-top: 1px solid $color-rule;
-  padding-block: 2rem;
-  font-family: $font-sans;
-  font-size: 0.85rem;
+  padding-block: 1.85rem;
+  font-size: 0.84rem;
   color: $color-muted;
 
   &__inner {

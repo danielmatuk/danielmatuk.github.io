@@ -1,18 +1,17 @@
-// Editorial Palette
-$color-bg: #FAF8F4;         // Warm off-white paper
-$color-surface: #F3EFE7;    // Subtle secondary tint (code blocks, pills)
-$color-ink: #1A1917;        // Near-black editorial ink
-$color-muted: #5C5852;      // Muted warm gray for metadata & descriptions
-$color-accent: #B85233;     // Restrained rust / terracotta
-$color-accent-hover: #963E23;
-$color-rule: #E4DFD5;       // Fine hairline divider
+// Minimal Neutral Palette (crisp white, no cream)
+$color-bg: #FFFFFF;
+$color-surface: #F6F6F7;
+$color-ink: #111113;
+$color-muted: #606066;
+$color-accent: #B84A2E;     // Restrained rust / terracotta
+$color-accent-hover: #94371F;
+$color-rule: #E5E5E7;
 
-// Typography
-$font-serif: Georgia, "Charter", "Palatino Linotype", "Book Antiqua", serif;
+// Typography — Regular Sans-Serif
 $font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 $font-mono: "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
 
 // Measure & Spacing
-$measure: 700px;
+$measure: 680px;
 $container-px: 1.5rem;
 $radius: 3px;

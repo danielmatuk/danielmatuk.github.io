@@ -6,6 +6,12 @@ title: Home
 
 # AI Explore
 
-Practical explorations of artificial intelligence, emerging technology, and the tools shaping how we work and create.
+### Curiosity, technology, and the things worth figuring out.
 
-Not hype. Not speculation. Just useful technology, explained through real-world experimentation.
+A personal collection of explorations, experiments, observations, and occasional rabbit holes.
+
+Some things are useful. Some are interesting. Some just make you wonder.
+
+From artificial intelligence and everyday technology to gaming, software, hardware, and whatever else catches my attention.
+
+No particular agenda. Just things worth exploring.

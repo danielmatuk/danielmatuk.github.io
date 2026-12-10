@@ -1,0 +1,43 @@
+---
+layout: page
+title: "All Articles"
+description: "Complete archive of articles published on AI Explore."
+permalink: /articles/
+---
+
+{% if site.posts.size > 0 %}
+  <div class="archive-meta">
+    <span>{{ site.posts.size }} {% if site.posts.size == 1 %}article{% else %}articles{% endif %}</span>
+    <span class="sep">&middot;</span>
+    <a href="{{ '/categories/' | relative_url }}">Browse by category</a>
+  </div>
+
+  <ul class="article-list">
+    {% for post in site.posts %}
+      <li class="article-item">
+        <div class="article-item__meta">
+          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %-d, %Y" }}</time>
+          {% if post.categories.size > 0 %}
+            <span class="sep">&middot;</span>
+            <span class="article-item__cats">
+              {% for cat in post.categories %}
+                {% assign cat_slug = cat | slugify %}
+                <a href="{{ '/categories/#' | append: cat_slug | relative_url }}">{{ cat }}</a>{% unless forloop.last %}, {% endunless %}
+              {% endfor %}
+            </span>
+          {% endif %}
+        </div>
+        <h2 class="article-item__title">
+          <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+        </h2>
+        {% if post.description %}
+          <p class="article-item__desc">{{ post.description }}</p>
+        {% elsif post.excerpt %}
+          <p class="article-item__desc">{{ post.excerpt | strip_html | truncatewords: 32 }}</p>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p class="empty-state">No articles have been published yet.</p>
+{% endif %}

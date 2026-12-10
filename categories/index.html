@@ -1,0 +1,50 @@
+---
+layout: page
+title: "Categories"
+description: "Browse AI Explore articles by topic."
+permalink: /categories/
+---
+
+{% if site.categories.size > 0 %}
+  <nav class="category-index" aria-label="Category jump links">
+    {% assign sorted_cats = site.categories | sort %}
+    {% for category in sorted_cats %}
+      {% assign cat_name = category[0] %}
+      {% assign cat_posts = category[1] %}
+      <a href="#{{ cat_name | slugify }}" class="category-pill">
+        {{ cat_name }} <span class="category-pill__count">{{ cat_posts.size }}</span>
+      </a>
+    {% endfor %}
+  </nav>
+
+  <div class="category-sections">
+    {% for category in sorted_cats %}
+      {% assign cat_name = category[0] %}
+      {% assign cat_posts = category[1] %}
+      <section class="category-section" id="{{ cat_name | slugify }}">
+        <h2 class="category-section__title">
+          {{ cat_name }}
+          <span class="category-section__count">({{ cat_posts.size }})</span>
+        </h2>
+
+        <ul class="article-list article-list--compact">
+          {% for post in cat_posts %}
+            <li class="article-item">
+              <div class="article-item__meta">
+                <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %-d, %Y" }}</time>
+              </div>
+              <h3 class="article-item__title">
+                <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+              </h3>
+              {% if post.description %}
+                <p class="article-item__desc">{{ post.description }}</p>
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% endfor %}
+  </div>
+{% else %}
+  <p class="empty-state">Categories will appear here automatically as articles are added.</p>
+{% endif %}

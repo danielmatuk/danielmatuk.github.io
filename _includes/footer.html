@@ -1,0 +1,11 @@
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <span class="site-footer__brand">{{ site.title }} &copy; {{ 'now' | date: '%Y' }}</span>
+    <div class="site-footer__links">
+      <a href="{{ '/articles/' | relative_url }}">Articles</a>
+      <a href="{{ '/categories/' | relative_url }}">Categories</a>
+      <a href="{{ '/about/' | relative_url }}">About</a>
+      <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+    </div>
+  </div>
+</footer>

@@ -1,13 +1,50 @@
-title: AI Explore
-description: Curiosity, technology, and the things worth figuring out.
+# AI Explore — GitHub Pages / Jekyll Configuration
+title: "AI Explore"
+tagline: "Curiosity, technology, and the things worth figuring out."
+description: >-
+  A personal technology journal covering artificial intelligence, software,
+  computers, hardware, gaming, retro technology, experiments, and observations.
 url: "https://danielmatuk.github.io"
 baseurl: ""
 
-theme: minima
+author:
+  name: "Daniel Matuk"
 
+# Permalinks
+permalink: /articles/:year/:month/:day/:title/
+
+# Markdown & Syntax Highlighting (GitHub Pages defaults)
 markdown: kramdown
-permalink: /:categories/:title/
+highlighter: rouge
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
 
+# Sass
+sass:
+  sass_dir: _sass
+  style: compressed
+
+# GitHub Pages natively supported plugins
 plugins:
   - jekyll-feed
+  - jekyll-sitemap
   - jekyll-seo-tag
+
+# Default front matter for articles
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: "post"
+
+# Exclude non-site files from the Jekyll build
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - _templates/
+  - node_modules/
+  - vendor/
+  - .DS_Store

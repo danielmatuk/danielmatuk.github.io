@@ -3,7 +3,7 @@
 # Reusable Article Template — AI Explore
 # ==============================================================================
 # Filename convention: _posts/YYYY-MM-DD-article-title.md
-# Compatible with manual authoring and automated Gemini publishing workflows.
+# Compatible with manual authoring and automated publishing workflows.
 # ==============================================================================
 layout: post
 title: "Article Title"

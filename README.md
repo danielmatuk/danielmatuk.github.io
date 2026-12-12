@@ -60,9 +60,9 @@ Built with standard, GitHub Pages-compatible **Jekyll**—plain Markdown posts, 
 3. Update the YAML front matter and write the article body in Markdown.
 4. Commit and push to GitHub. No HTML editing is required—the homepage, `/articles/`, `/categories/`, RSS feed (`/feed.xml`), and `sitemap.xml` all update automatically.
 
-### Future Automation (Gemini Publishing Workflow)
+### Automated Publishing
 
-Because every article is a self-contained Markdown file in `_posts/` with standard YAML front matter, an external Gemini-powered content generation app can publish directly by committing a new `YYYY-MM-DD-article-title.md` file to `_posts/` (and any accompanying images to `assets/images/posts/`).
+Because every article is a self-contained Markdown file in `_posts/` with standard YAML front matter, an external publishing tool or script can publish directly by committing a new `YYYY-MM-DD-article-title.md` file to `_posts/` (and any accompanying images to `assets/images/posts/`).
 
 ---
 

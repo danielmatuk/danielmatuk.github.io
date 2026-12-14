@@ -1,11 +1,16 @@
-# AI Explore — GitHub Pages / Jekyll Configuration
+# AI Explore - GitHub Pages / Jekyll Configuration
+# Repository: https://github.com/danielmatuk/danielmatuk.github.io
+# Live URL:   https://danielmatuk.github.io/
+
 title: "AI Explore"
 tagline: "Curiosity, technology, and the things worth figuring out."
 description: >-
-  A personal technology journal covering artificial intelligence, software,
-  computers, hardware, gaming, retro technology, experiments, and observations.
+  A personal technology journal by Daniel Matuk covering artificial intelligence,
+  software, computers, hardware, gaming, retro technology, experiments, and observations.
 url: "https://danielmatuk.github.io"
 baseurl: ""
+lang: "en-US"
+timezone: "America/New_York"
 
 author:
   name: "Daniel Matuk"
@@ -19,6 +24,8 @@ highlighter: rouge
 kramdown:
   input: GFM
   syntax_highlighter: rouge
+  hard_wrap: false
+  auto_ids: true
 
 # Sass
 sass:
@@ -31,13 +38,26 @@ plugins:
   - jekyll-sitemap
   - jekyll-seo-tag
 
-# Default front matter for articles
+# RSS / Atom Feed settings (jekyll-feed)
+feed:
+  path: feed.xml
+  posts_limit: 25
+  excerpt_only: false
+
+# Default front matter for articles and pages
 defaults:
   - scope:
       path: ""
       type: "posts"
     values:
       layout: "post"
+      author: "Daniel Matuk"
+  - scope:
+      path: ""
+      type: "pages"
+    values:
+      layout: "page"
+      author: "Daniel Matuk"
 
 # Exclude non-site files from the Jekyll build
 exclude:
@@ -45,6 +65,11 @@ exclude:
   - Gemfile.lock
   - README.md
   - _templates/
+  - _drafts/
+  - .github/
+  - .gitignore
+  - .sass-cache/
+  - .jekyll-cache/
   - node_modules/
   - vendor/
   - .DS_Store

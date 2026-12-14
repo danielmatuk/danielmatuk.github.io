@@ -4,8 +4,14 @@
 
     <nav class="site-nav" aria-label="Primary navigation">
       {% for item in site.data.navigation %}
+        {% assign is_active = false %}
+        {% if page.url == item.url %}
+          {% assign is_active = true %}
+        {% elsif item.url == "/articles/" and page.layout == "post" %}
+          {% assign is_active = true %}
+        {% endif %}
         <a href="{{ item.url | relative_url }}"
-           class="site-nav__link{% if page.url == item.url %} is-active{% endif %}">
+           class="site-nav__link{% if is_active %} is-active{% endif %}"{% if is_active %} aria-current="page"{% endif %}>
           {{ item.title }}
         </a>
       {% endfor %}

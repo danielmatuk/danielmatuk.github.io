@@ -1,12 +1,23 @@
 ---
 layout: default
 ---
+{% assign words = content | number_of_words %}
+{% assign reading_time = words | divided_by: 200 %}
+{% if reading_time < 1 %}{% assign reading_time = 1 %}{% endif %}
 
 <article class="post">
   <div class="container">
     <header class="post-header">
       <div class="post-header__meta">
+        <span>By <a href="{{ '/about/' | relative_url }}">{{ page.author | default: site.author.name }}</a></span>
+        <span class="sep">&middot;</span>
         <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+        <span class="sep">&middot;</span>
+        <span>{{ reading_time }} min read</span>
+        {% if page.last_modified_at %}
+          <span class="sep">&middot;</span>
+          <span>Updated <time datetime="{{ page.last_modified_at | date_to_xmlschema }}">{{ page.last_modified_at | date: "%B %-d, %Y" }}</time></span>
+        {% endif %}
         {% if page.categories.size > 0 %}
           <span class="sep">&middot;</span>
           <span class="post-header__cats">
@@ -26,10 +37,13 @@ layout: default
     </header>
 
     {% if page.image %}
+      {% assign img_src = page.image.path | default: page.image %}
+      {% assign img_alt = page.image.alt | default: page.image_alt | default: page.title %}
+      {% assign img_caption = page.image.caption | default: page.image_caption %}
       <figure class="post-figure">
-        <img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: page.title }}" loading="lazy">
-        {% if page.image_caption %}
-          <figcaption>{{ page.image_caption }}</figcaption>
+        <img src="{{ img_src | relative_url }}" alt="{{ img_alt | escape }}" loading="eager" decoding="async">
+        {% if img_caption %}
+          <figcaption>{{ img_caption }}</figcaption>
         {% endif %}
       </figure>
     {% endif %}
@@ -47,6 +61,13 @@ layout: default
       </div>
     {% endif %}
 
+    <aside class="post-author-note" aria-label="About the author">
+      <p>
+        Written by <strong><a href="{{ '/about/' | relative_url }}">{{ page.author | default: site.author.name }}</a></strong>
+        for <a href="{{ '/' | relative_url }}">{{ site.title }}</a>, a personal technology journal covering AI, software, hardware, gaming, and experiments.
+      </p>
+    </aside>
+
     <nav class="post-nav" aria-label="Article navigation">
       <div class="post-nav__prev">
         {% if page.previous.url %}
@@ -61,5 +82,7 @@ layout: default
         {% endif %}
       </div>
     </nav>
+
+    {% include related-posts.html %}
   </div>
 </article>

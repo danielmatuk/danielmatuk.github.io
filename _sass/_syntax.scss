@@ -1,0 +1,10 @@
+// Subtle warm-paper Rouge syntax highlighting
+.highlight {
+  .c, .c1, .cm { color: #757068; font-style: italic; }
+  .k, .kd, .kn, .kp, .kr, .kt { color: #963E23; font-weight: 600; }
+  .s, .s1, .s2, .sb, .sc, .sd, .se, .sh, .si, .sx, .sr { color: #3D6B4F; }
+  .m, .mf, .mh, .mi, .mo, .il { color: #8A5320; }
+  .na, .nb, .nc, .nf, .nn { color: #2D5578; }
+  .o, .p { color: #4A4640; }
+  .err { color: #A63429; }
+}

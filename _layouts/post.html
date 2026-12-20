@@ -1,0 +1,88 @@
+---
+layout: default
+---
+{% assign words = content | number_of_words %}
+{% assign reading_time = words | divided_by: 200 %}
+{% if reading_time < 1 %}{% assign reading_time = 1 %}{% endif %}
+
+<article class="post">
+  <div class="container">
+    <header class="post-header">
+      <div class="post-header__meta">
+        <span>By <a href="{{ '/about/' | relative_url }}">{{ page.author | default: site.author.name }}</a></span>
+        <span class="sep">&middot;</span>
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+        <span class="sep">&middot;</span>
+        <span>{{ reading_time }} min read</span>
+        {% if page.last_modified_at %}
+          <span class="sep">&middot;</span>
+          <span>Updated <time datetime="{{ page.last_modified_at | date_to_xmlschema }}">{{ page.last_modified_at | date: "%B %-d, %Y" }}</time></span>
+        {% endif %}
+        {% if page.categories.size > 0 %}
+          <span class="sep">&middot;</span>
+          <span class="post-header__cats">
+            {% for cat in page.categories %}
+              {% assign cat_slug = cat | slugify %}
+              <a href="{{ '/categories/#' | append: cat_slug | relative_url }}">{{ cat }}</a>{% unless forloop.last %}, {% endunless %}
+            {% endfor %}
+          </span>
+        {% endif %}
+      </div>
+
+      <h1 class="post-header__title">{{ page.title }}</h1>
+
+      {% if page.description %}
+        <p class="post-header__desc">{{ page.description }}</p>
+      {% endif %}
+    </header>
+
+    {% if page.image %}
+      {% assign img_src = page.image.path | default: page.image %}
+      {% assign img_alt = page.image.alt | default: page.image_alt | default: page.title %}
+      {% assign img_caption = page.image.caption | default: page.image_caption %}
+      <figure class="post-figure">
+        <img src="{{ img_src | relative_url }}" alt="{{ img_alt | escape }}" loading="eager" decoding="async">
+        {% if img_caption %}
+          <figcaption>{{ img_caption }}</figcaption>
+        {% endif %}
+      </figure>
+    {% endif %}
+
+    <div class="post-body prose">
+      {{ content }}
+    </div>
+
+    {% if page.tags.size > 0 %}
+      <div class="post-tags" aria-label="Article tags">
+        <span class="post-tags__label">Tagged:</span>
+        {% for tag in page.tags %}
+          <span class="tag">{{ tag }}</span>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <aside class="post-author-note" aria-label="About the author">
+      <p>
+        Written by <strong><a href="{{ '/about/' | relative_url }}">{{ page.author | default: site.author.name }}</a></strong>
+        for <a href="{{ '/' | relative_url }}">{{ site.title }}</a>, a personal technology journal covering AI, software, hardware, gaming, and experiments.
+      </p>
+    </aside>
+
+    <nav class="post-nav" aria-label="Article navigation">
+      <div class="post-nav__prev">
+        {% if page.previous.url %}
+          <span class="post-nav__label">Previous</span>
+          <a href="{{ page.previous.url | relative_url }}">&larr; {{ page.previous.title }}</a>
+        {% endif %}
+      </div>
+      <div class="post-nav__next">
+        {% if page.next.url %}
+          <span class="post-nav__label">Next</span>
+          <a href="{{ page.next.url | relative_url }}">{{ page.next.title }} &rarr;</a>
+        {% endif %}
+      </div>
+    </nav>
+
+    {% include related-posts.html %}
+  </div>
+</article>

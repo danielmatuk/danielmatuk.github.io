@@ -1,0 +1,294 @@
+// Header
+.site-header {
+  border-bottom: 1px solid $color-rule;
+  padding-block: 1.35rem;
+
+  &__inner {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+}
+
+.site-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: $color-ink;
+  text-decoration: none;
+
+  &:hover {
+    color: $color-accent;
+  }
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  font-size: 0.9rem;
+
+  &__link {
+    color: $color-muted;
+    text-decoration: none;
+
+    &:hover,
+    &.is-active {
+      color: $color-accent;
+    }
+
+    &.is-active {
+      font-weight: 600;
+    }
+  }
+}
+
+// Main Container Spacing
+.site-main {
+  padding-block: 3.75rem 5rem;
+
+  @media (max-width: 640px) {
+    padding-block: 2.5rem 3.5rem;
+  }
+}
+
+// Homepage Intro
+.intro {
+  padding-bottom: 3rem;
+  border-bottom: 1px solid $color-rule;
+
+  &__title {
+    margin: 0 0 0.5rem;
+    font-size: clamp(1.85rem, 3.5vw, 2.35rem);
+    font-weight: 700;
+    line-height: 1.18;
+    letter-spacing: -0.025em;
+    color: $color-ink;
+  }
+
+  &__tagline {
+    margin: 0 0 1.75rem;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: $color-accent;
+    line-height: 1.45;
+  }
+
+  &__body {
+    p {
+      margin: 0 0 0.95rem;
+      color: $color-ink;
+    }
+  }
+
+  &__closing {
+    color: $color-muted !important;
+    margin-bottom: 0 !important;
+  }
+}
+
+// Recent Articles & Archive Lists
+.recent-articles {
+  padding-top: 2.75rem;
+}
+
+.section-bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+
+  &__title {
+    margin: 0;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: $color-muted;
+  }
+
+  &__link {
+    font-size: 0.88rem;
+    font-weight: 500;
+  }
+}
+
+.article-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.article-item {
+  padding-block: 1.5rem;
+  border-bottom: 1px solid $color-rule;
+
+  &:first-child {
+    padding-top: 0;
+  }
+
+  &:last-child {
+    border-bottom: 0;
+  }
+
+  &__meta {
+    font-size: 0.83rem;
+    color: $color-muted;
+    margin-bottom: 0.35rem;
+  }
+
+  &__cats a {
+    color: $color-accent;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  &__title {
+    margin: 0 0 0.4rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.32;
+    letter-spacing: -0.015em;
+
+    a {
+      color: $color-ink;
+      text-decoration: none;
+
+      &:hover {
+        color: $color-accent;
+      }
+    }
+  }
+
+  &__desc {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: $color-muted;
+  }
+}
+
+.browse-more {
+  margin-top: 2rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid $color-rule;
+  font-size: 0.92rem;
+}
+
+// Page Headers & Categories
+.page-header {
+  padding-bottom: 1.75rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid $color-rule;
+
+  &__title {
+    margin: 0 0 0.45rem;
+    font-size: clamp(1.75rem, 3.2vw, 2.15rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+  }
+
+  &__desc {
+    margin: 0;
+    color: $color-muted;
+    font-size: 1rem;
+  }
+}
+
+.archive-meta {
+  margin-bottom: 1.75rem;
+  font-size: 0.86rem;
+  color: $color-muted;
+}
+
+.category-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 2.75rem;
+}
+
+.category-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.32rem 0.72rem;
+  border: 1px solid $color-rule;
+  border-radius: $radius;
+  background-color: $color-surface;
+  font-size: 0.85rem;
+  color: $color-ink;
+  text-decoration: none;
+
+  &:hover {
+    border-color: $color-accent;
+    color: $color-accent;
+  }
+
+  &__count {
+    color: $color-muted;
+    font-size: 0.78rem;
+  }
+}
+
+.category-section {
+  padding-top: 1.85rem;
+  margin-top: 1.85rem;
+  border-top: 1px solid $color-rule;
+
+  &:first-child {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  &__title {
+    margin: 0 0 1.15rem;
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+
+  &__count {
+    font-size: 0.88rem;
+    font-weight: 400;
+    color: $color-muted;
+  }
+}
+
+// Footer
+.site-footer {
+  border-top: 1px solid $color-rule;
+  padding-block: 1.85rem;
+  font-size: 0.84rem;
+  color: $color-muted;
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  &__links {
+    display: flex;
+    gap: 1.25rem;
+
+    a {
+      color: $color-muted;
+      text-decoration: none;
+
+      &:hover {
+        color: $color-accent;
+      }
+    }
+  }
+}

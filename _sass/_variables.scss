@@ -1,0 +1,17 @@
+// Minimal Neutral Palette (crisp white, no cream)
+$color-bg: #FFFFFF;
+$color-surface: #F6F6F7;
+$color-ink: #111113;
+$color-muted: #606066;
+$color-accent: #B84A2E;     // Restrained rust / terracotta
+$color-accent-hover: #94371F;
+$color-rule: #E5E5E7;
+
+// Typography — Regular Sans-Serif
+$font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$font-mono: "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+// Measure & Spacing
+$measure: 680px;
+$container-px: 1.5rem;
+$radius: 3px;

@@ -1,0 +1,16 @@
+---
+layout: default
+---
+
+<div class="container">
+  <header class="page-header">
+    <h1 class="page-header__title">{{ page.title }}</h1>
+    {% if page.description and page.url != '/articles/' and page.url != '/categories/' %}
+      <p class="page-header__desc">{{ page.description }}</p>
+    {% endif %}
+  </header>
+
+  <div class="page-content prose">
+    {{ content }}
+  </div>
+</div>
